@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>frozenSMP | האתר הרשמי</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050811'/%3E%3Cpath d='M32 6 L54 20 L54 44 L32 58 L10 44 L10 20 Z' fill='%230284c7' stroke='%2300e5ff' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='Arial Black, sans-serif' font-size='24' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3Ccircle cx='48' cy='16' r='7' fill='%23ff3d00'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #050811;
+    --card-bg: rgba(15, 23, 42, 0.92);
+    --ice: #00e5ff;
+    --fire: #ff3d00;
+    --discord: #5865F2;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Heebo', sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: #ffffff;
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  .site-wrapper {
+    background: 
+      radial-gradient(circle at 20% 0%, rgba(0, 229, 255, 0.18) 0%, transparent 45%),
+      radial-gradient(circle at 80% 10%, rgba(255, 61, 0, 0.15) 0%, transparent 45%),
+      linear-gradient(180deg, #050811 0%, #090f1f 50%, #050811 100%);
+    min-height: 100vh;
+    position: relative;
+  }
+
+  .navbar {
+    background: rgba(5, 8, 17, 0.95);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+    padding: 14px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .brand { font-size: 1.85rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+  .brand-logo-icon { width: 36px; height: 36px; }
+  .brand .ice-txt { color: #ffffff; text-shadow: 0 0 15px rgba(0, 229, 255, 0.8); }
+  .brand .smp-txt { color: var(--fire); text-shadow: 0 0 15px rgba(255, 61, 0, 0.8); }
+
+  .nav-menu { display: flex; gap: 24px; align-items: center; }
+  .nav-menu a { color: #f1f5f9; text-decoration: none; font-weight: 700; font-size: 1.05rem; }
+  .nav-discord-btn { background: var(--discord); color: #fff; padding: 9px 18px; border-radius: 10px; font-weight: 800; }
+
+  .hero { text-align: center; padding: 80px 20px 60px; max-width: 1000px; margin: 0 auto; }
+
+  .hero-title {
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 18px;
+    color: #ffffff;
+    text-shadow: 0 0 35px rgba(0, 229, 255, 0.55), 0 6px 0 #0284c7;
+  }
+
+  .hero-title span {
+    color: #ff3d00;
+    text-shadow: 0 0 35px rgba(255, 61, 0, 0.65), 0 6px 0 #991b1b;
+  }
+
+  .hero-desc { font-size: 1.2rem; color: #e2e8f0; max-width: 680px; margin: 0 auto 35px; }
+
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; align-items: center; }
+
+  .ip-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #0f172a;
+    border: 2px solid var(--ice);
+    border-radius: 14px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .ip-box:hover { transform: scale(1.03); }
+  .ip-text { font-family: monospace; font-size: 1.3rem; font-weight: 900; color: #ffffff; }
+  .copy-badge { background: rgba(0, 229, 255, 0.15); color: var(--ice); font-size: 0.85rem; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
+
+  .btn-discord-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #5865F2, #4338ca);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 14px;
+    font-weight: 900;
+    font-size: 1.1rem;
+  }
+
+  .version-info { margin-top: 18px; color: #94a3b8; font-size: 1rem; }
+  .version-info span { color: var(--ice); font-weight: 800; }
+
+  .container { max-width: 1220px; margin: 60px auto; padding: 0 20px; }
+  .sec-header { text-align: center; margin-bottom: 40px; }
+  .sec-header h2 { font-size: 2.5rem; font-weight: 900; color: #ffffff; margin-bottom: 10px; }
+  .sec-header p { color: #cbd5e1; font-size: 1.1rem; }
+
+  .ranks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+
+  .rank-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 28px 22px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .mc-tag {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.1rem;
+    padding: 13px 18px;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 10px auto 18px;
+    text-shadow: 2px 2px 0 #000;
+  }
+
+  .r-pro .mc-tag { background: #9333ea; color: #fff; border: 2px solid #d8b4fe; }
+  .r-vip .mc-tag { background: #eab308; color: #fff; border: 2px solid #fef08a; }
+  .r-fire .mc-tag { background: #ea580c; color: #fff; border: 2px solid #fdba74; }
+  .r-fire1 .mc-tag { background: #dc2626; color: #fff; border: 2px solid #fca5a5; }
+  .r-fire2 .mc-tag { background: #b91c1c; color: #fde047; border: 2px solid #f87171; }
+  .r-fire3 .mc-tag { background: linear-gradient(135deg, #991b1b, #ef4444); color: #fff; border: 2px solid #fecaca; }
+
+  .rank-card h3 { font-size: 1.45rem; font-weight: 900; color: #ffffff; margin-bottom: 6px; }
+  .price-tag { font-size: 1.65rem; font-weight: 900; color: #10b981; margin-bottom: 10px; }
+  .price-tag span { font-size: 0.9rem; color: #94a3b8; font-weight: 600; }
+  .rank-card p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 18px; }
+
+  .select-rank-btn {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .paypal-checkout-card {
+    margin-top: 38px;
+    background: #0f172a;
+    border: 2px solid var(--ice);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 0 35px rgba(0, 229, 255, 0.2);
+    text-align: center;
+  }
+
+  .paypal-checkout-card h3 { font-size: 1.6rem; font-weight: 900; margin-bottom: 8px; }
+  .paypal-checkout-card p { color: #cbd5e1; font-size: 1rem; margin-bottom: 18px; }
+
+  .hosted-btn-wrapper {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    color: #0f172a;
+  }
+
+  .paypal-fallback-btn {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #0070ba, #003087);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 1.08rem;
+    text-align: center;
+  }
+
+  .join-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+  .join-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 18px;
+    padding: 25px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .join-num {
+    width: 50px; height: 50px; min-width: 50px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--ice), #0284c7);
+    color: #000; font-weight: 900; font-size: 1.4rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .join-card h4 { font-size: 1.2rem; margin-bottom: 5px; }
+  .join-card p { color: #cbd5e1; }
+
+  .media-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; }
+  @media (max-width: 860px) {
+    .media-layout { grid-template-columns: 1fr; }
+    .hero-title { font-size: 3rem; }
+    .nav-menu { display: none; }
+  }
+
+  .panel { background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 28px; }
+  .panel h3 { font-size: 1.5rem; color: var(--ice); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .gen-list { list-style: none; }
+  .gen-list li { margin-bottom: 15px; color: #f1f5f9; padding-right: 26px; position: relative; }
+  .gen-list li::before { content: "❄️"; position: absolute; right: 0; top: 0; }
+  .gen-list li strong { color: #38bdf8; }
+
+  .plat-box { background: rgba(255,255,255,0.05); border-radius: 14px; padding: 18px; margin-bottom: 14px; border-right: 5px solid var(--ice); }
+  .plat-box.yt { border-right-color: #ff0000; }
+  .plat-box.tt { border-right-color: #00f2fe; }
+  .plat-box.lv { border-right-color: #9146ff; }
+  .plat-box h4 { font-size: 1.15rem; margin-bottom: 8px; }
+  .plat-box ul { padding-right: 20px; color: #f1f5f9; font-size: 1rem; }
+  .plat-box ul li { margin-bottom: 4px; }
+
+  .discord-cta-box {
+    background: linear-gradient(135deg, #4f46e5 0%, #312e81 100%);
+    border-radius: 24px; padding: 45px 25px; text-align: center;
+  }
+  .discord-cta-box h2 { font-size: 2.2rem; font-weight: 900; margin-bottom: 12px; }
+  .discord-cta-box p { font-size: 1.1rem; color: #e0e7ff; max-width: 650px; margin: 0 auto 25px; }
+  .discord-big-btn {
+    display: inline-block; background: #ffffff; color: #312e81;
+    font-weight: 900; font-size: 1.15rem; padding: 15px 38px; border-radius: 14px; text-decoration: none;
+  }
+
+  .footer { text-align: center; padding: 35px 20px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 60px; }
+</style>
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <nav class="navbar">
+    <div class="brand">
+      <svg class="brand-logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#050811"/>
+        <path d="M32 6 L54 20 L54 44 L32 58 L10 44 L10 20 Z" fill="#0284c7" stroke="#00e5ff" stroke-width="3"/>
+        <text x="32" y="40" font-family="Arial Black, sans-serif" font-size="24" font-weight="900" fill="#ffffff" text-anchor="middle">F</text>
+        <circle cx="48" cy="16" r="7" fill="#ff3d00"/>
+      </svg>
+      <div><span class="ice-txt">FROZEN</span><span class="smp-txt">SMP</span></div>
+    </div>
+    <div class="nav-menu">
+      <a href="#ranks">דרגות</a>
+      <a href="#paypal-checkout">תשלום PayPal</a>
+      <a href="#join">איך נכנסים?</a>
+      <a href="#media">דרישות מדיה</a>
+      <a href="https://discord.gg/Puf2MdzSR" target="_blank" class="nav-discord-btn">כניסה לדיסקורד</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1 class="hero-title">FROZEN<span>SMP</span></h1>
+    <p class="hero-desc">ברוכים הבאים לאתר הרשמי של frozenSMP! בחרו דרגה, שלמו בקלות דרך PayPal והצטרפו לשרת.</p>
+
+    <div class="hero-actions">
+      <div class="ip-box" onclick="copyIP()">
+        <span class="ip-text">playfrozen.playserver.pro</span>
+        <span class="copy-badge" id="copy-status">העתק IP</span>
+      </div>
+
+      <a href="https://discord.gg/Puf2MdzSR" target="_blank" class="btn-discord-hero">
+        💬 הצטרפות לדיסקורד הרשמי
+      </a>
+    </div>
+
+    <div class="version-info">
+      כניסה דרך מיינקראפט Java מקורי • גרסה: <span>1.21.11</span>
+    </div>
+  </header>
+
+  <section class="container" id="ranks">
+    <div class="sec-header">
+      <h2>דרגות השרת</h2>
+      <p>בחרו את הדרגה המתאימה לכם והשלימו תשלום דרך PayPal</p>
+    </div>
+
+    <div class="ranks-grid">
+      <div class="rank-card r-pro">
+        <div>
+          <div class="mc-tag">PRO</div>
+          <h3>דרגת pro</h3>
+          <div class="price-tag">₪5.00 <span>ILS</span></div>
+          <p>הטבות מיוחדות ותג PRO ייחודי בצ'אט ובטאב.</p>
+        </div>
+        <a href="#paypal-checkout" class="select-rank-btn">לרכישה ב-PayPal 🛒</a>
+      </div>
+
+      <div class="rank-card r-vip">
+        <div>
+          <div class="mc-tag">VIP</div>
+          <h3>דרגת VIP</h3>
+          <div class="price-tag">₪15.00 <span>ILS</span></div>
+          <p>הטבות מיוחדות, פקודות נוספות ועדיפות בשרת.</p>
+        </div>
+        <a href="#paypal-checkout" class="select-rank-btn">לרכישה ב-PayPal 🛒</a>
+      </div>
+
+      <div class="rank-card r-fire">
+        <div>
+          <div class="mc-tag">FIRE</div>
+          <h3>דרגת FIRE</h3>
+          <div class="price-tag">₪20.00 <span>ILS</span></div>
+          <p>הטבות מיוחדות מעולם האש עם בונוסים שווים למשחק.</p>
+        </div>
+        <a href="#paypal-checkout" class="select-rank-btn">לרכישה ב-PayPal 🛒</a>
+      </div>
+
+      <div class="rank-card r-fire1">
+        <div>
+          <div class="mc-tag">FIRE+</div>
+          <h3>דרגת FIRE+</h3>
+          <div class="price-tag">₪25.00 <span>ILS</span></div>
+          <p>הטבות מיוחדות משודרגות לשחקנים מתקדמים בשרת.</p>
+        </div>
+        <a href="#paypal-checkout" class="select-rank-btn">לרכישה ב-PayPal 🛒</a>
+      </div>
+
+      <div class="rank-card r-fire2">
+        <div>
+          <div class="mc-tag">FIRE++</div>
+          <h3>דרגת FIRE++</h3>
+          <div class="price-tag">₪30.00 <span>ILS</span></div>
+          <p>הטבות מיוחדות ברמה גבוהה במיוחד לשחקני העילית.</p>
+        </div>
+        <a href="#paypal-checkout" class="select-rank-btn">לרכישה ב-PayPal 🛒</a>
+      </div>
+
+      <div class="rank-card r-fire3">
+        <div>
+          <div class="mc-tag">FIRE+++</div>
+          <h3>דרגת FIRE+++</h3>
+          <div class="price-tag">₪40.00 <span>ILS</span></div>
+          <p>הדרגה החזקה ביותר בשרת עם כל ההטבות המיוחדות!</p>
+        </div>
+        <a href="#paypal-checkout" class="select-rank-btn">לרכישה ב-PayPal 🛒</a>
+      </div>
+    </div>
+
+    <div class="paypal-checkout-card" id="paypal-checkout">
+      <h3>💳 תשלום מאובטח דרך PayPal</h3>
+      <p>בחרו את הדרגה הרצויה בתוך עמוד התשלום של PayPal (pro / VIP / FIRE / FIRE+ / FIRE++ / FIRE+++):</p>
+
+      <div class="hosted-btn-wrapper">
+        <div id="paypal-container-978AHTZP6H27Q"></div>
+      </div>
+
+      <a href="https://www.paypal.com/ncp/payment/978AHTZP6H27Q" target="_blank" rel="noopener noreferrer" class="paypal-fallback-btn">
+        פתיחת עמוד התשלום של PayPal בחלון חדש ➔
+      </a>
+    </div>
+  </section>
+
+  <section class="container" id="join">
+    <div class="sec-header">
+      <h2>איך נכנסים?</h2>
+      <p>מתחברים לשרת בשלושה צעדים פשוטים</p>
+    </div>
+    <div class="join-grid">
+      <div class="join-card">
+        <div class="join-num">1</div>
+        <div>
+          <h4>פותחים מיינקראפט Java</h4>
+          <p>מפעילים מיינקראפט Java מקורי על גרסה <strong>1.21.11</strong>.</p>
+        </div>
+      </div>
+      <div class="join-card">
+        <div class="join-num">2</div>
+        <div>
+          <h4>נכנסים ל-IP הבא</h4>
+          <p>מוסיפים שרת חדש עם הכתובת: <strong>playfrozen.playserver.pro</strong></p>
+        </div>
+      </div>
+      <div class="join-card">
+        <div class="join-num">3</div>
+        <div>
+          <h4>מתחברים ונהנים!</h4>
+          <p>נכנסים לעולם של frozenSMP ומתחילים לשחק.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="media">
+    <div class="sec-header">
+      <h2>דרישות מדיה</h2>
+      <p>יוצרי תוכן? עמדו בתנאים וקבלו ראנק מדיה רשמי בשרת!</p>
+    </div>
+    <div class="media-layout">
+      <div class="panel">
+        <h3>דרישות כלליות (חובה לכל הפלטפורמות)</h3>
+        <ul class="gen-list">
+          <li><strong>תוכן פעיל בשרת:</strong> חובה להעלות לפחות סרטון אחד (או לבצע לייב) מתוך השרת לפני הגשת הבקשה.</li>
+          <li><strong>קרדיט בתיאור:</strong> בכל סרטון או לייב מהשרת חובה לציין את כתובת ה-IP של השרת וקישור לשרת הדיסקורד בתיאור הסרטון או בתגובה מוצמדת.</li>
+          <li><strong>פעילות שוטפת:</strong> כדי לשמור על הראנק, יש להעלות תוכן מהשרת לפחות פעם ב-24 ימים (חוסר פעילות ללא הודעה מראש יוביל להסרת הראנק).</li>
+          <li><strong>התנהגות מכבדת:</strong> שמירה על חוקי השרת וייצוג מכבד של הקהילה (ללא קללות מוגזמות, ספאם או פרסום שרתים מתחרים).</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>דרישות לפי פלטפורמה (מספיק לעמוד באחת מהן)</h3>
+        <div class="plat-box yt">
+          <h4>🎬 YouTube (סרטונים רגילים)</h4>
+          <ul>
+            <li>לפחות 50–100 מנויים</li>
+            <li>צפיות בממוצע לסרטון: 50+</li>
+            <li>סרטונים באורך 3 דקות ומעלה</li>
+          </ul>
+        </div>
+        <div class="plat-box tt">
+          <h4>📱 YouTube Shorts / TikTok</h4>
+          <ul>
+            <li>לפחות 200 עוקבים</li>
+            <li>צפיות בממוצע לסרטון: 500+</li>
+            <li>תיוג של השרת בתיאור הסרטון</li>
+          </ul>
+        </div>
+        <div class="plat-box lv">
+          <h4>🔴 Twitch / YouTube Live</h4>
+          <ul>
+            <li>לפחות 100 עוקבים</li>
+            <li>ממוצע של 5+ צופים בו-זמנית</li>
+            <li>לייב באורך 45 דקות לפחות מתוך השרת</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="discord-cta-box">
+      <h2>הצטרפו לשרת הדיסקורד של frozenSMP!</h2>
+      <p>עדכונים, תמיכה, וקבלת הדרגה שרכשתם — הכל מחכה לכם בשרת הדיסקורד שלנו.</p>
+      <a href="https://discord.gg/Puf2MdzSR" target="_blank" class="discord-big-btn">הצטרפות לדיסקורד עכשיו</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>© 2026 frozenSMP Minecraft Server • כל הזכויות שמורות</div>
+  </footer>
+
+</div>
+
+<script 
+  src="https://www.paypal.com/sdk/js?client-id=BAAyTP-MCoVrLAQP05wr8umVT-0-L8PdbDHn87bImqMW_se4sNHDrJ5MxxRGuCpiFimzZy3EuxaOLoioXU&components=hosted-buttons&disable-funding=venmo&currency=ILS">
+</script>
+<script>
+  function copyIP() {
+    navigator.clipboard.writeText("playfrozen.playserver.pro");
+    const badge = document.getElementById("copy-status");
+    badge.innerText = "הועתק! ✔";
+    setTimeout(() => { badge.innerText = "העתק IP"; }, 2000);
+  }
+
+  if (window.paypal && window.paypal.HostedButtons) {
+    paypal.HostedButtons({
+      hostedButtonId: "978AHTZP6H27Q",
+    }).render("#paypal-container-978AHTZP6H27Q");
+  }
+</script>
+
+</body>
+</html>
