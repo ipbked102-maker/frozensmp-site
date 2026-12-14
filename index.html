@@ -51,30 +51,90 @@
     z-index: 50;
   }
 
-  .brand { font-size: 1.85rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
-  .brand-logo-icon { width: 36px; height: 36px; }
-  .brand .ice-txt { color: #ffffff; text-shadow: 0 0 15px rgba(0, 229, 255, 0.8); }
-  .brand .smp-txt { color: var(--fire); text-shadow: 0 0 15px rgba(255, 61, 0, 0.8); }
+  .brand {
+    font-size: 1.85rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .brand-logo-img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0.9;
+    text-align: center;
+  }
+
+  .brand-logo-img .top-logo {
+    font-family: 'Heebo', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: #38bdf8;
+    text-shadow: 0 0 12px rgba(0, 229, 255, 0.8), 1px 2px 0 #0284c7;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-logo-img .bot-logo {
+    font-family: 'Heebo', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #ef4444;
+    text-shadow: 0 0 12px rgba(255, 61, 0, 0.8), 1px 1px 0 #991b1b;
+    letter-spacing: 2px;
+    margin-top: -2px;
+  }
 
   .nav-menu { display: flex; gap: 20px; align-items: center; }
   .nav-menu a { color: #f1f5f9; text-decoration: none; font-weight: 700; font-size: 1.02rem; }
   .nav-yt-btn { background: var(--youtube); color: #fff !important; padding: 9px 16px; border-radius: 10px; font-weight: 800; }
   .nav-discord-btn { background: var(--discord); color: #fff !important; padding: 9px 16px; border-radius: 10px; font-weight: 800; }
 
-  .hero { text-align: center; padding: 80px 20px 60px; max-width: 1000px; margin: 0 auto; }
+  .hero { text-align: center; padding: 70px 20px 50px; max-width: 1000px; margin: 0 auto; }
 
-  .hero-title {
-    font-size: 4.5rem;
-    font-weight: 900;
-    line-height: 1.05;
-    margin-bottom: 18px;
-    color: #ffffff;
-    text-shadow: 0 0 35px rgba(0, 229, 255, 0.55), 0 6px 0 #0284c7;
+  /* מעטפת הלוגו המיוחדת בהשראת התמונה החדשה */
+  .hero-logo-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    text-align: center;
+    user-select: none;
   }
 
-  .hero-title span {
-    color: #ff3d00;
-    text-shadow: 0 0 35px rgba(255, 61, 0, 0.65), 0 6px 0 #991b1b;
+  .hero-logo-frozen {
+    font-size: 5.2rem;
+    font-weight: 900;
+    font-family: 'Heebo', sans-serif;
+    text-transform: uppercase;
+    color: #e0f2fe;
+    background: linear-gradient(180deg, #38bdf8 25%, #0284c7 65%, #0369a1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.7));
+    letter-spacing: 1px;
+    line-height: 1;
+    text-shadow: none;
+    position: relative;
+    transform: perspective(300px) rotateX(10deg);
+  }
+
+  .hero-logo-smp {
+    font-size: 4rem;
+    font-weight: 900;
+    font-family: 'Heebo', sans-serif;
+    text-transform: uppercase;
+    color: #fee2e2;
+    background: linear-gradient(180deg, #ef4444 25%, #b91c1c 65%, #7f1d1d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(239, 68, 68, 0.7));
+    letter-spacing: 3px;
+    line-height: 0.9;
+    margin-top: -4px;
+    transform: perspective(300px) rotateX(10deg);
   }
 
   .hero-desc { font-size: 1.2rem; color: #e2e8f0; max-width: 680px; margin: 0 auto 35px; }
@@ -237,7 +297,8 @@
   .media-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; }
   @media (max-width: 860px) {
     .media-layout { grid-template-columns: 1fr; }
-    .hero-title { font-size: 3rem; }
+    .hero-logo-frozen { font-size: 3.8rem; }
+    .hero-logo-smp { font-size: 3rem; }
     .nav-menu { display: none; }
   }
 
@@ -281,13 +342,10 @@
 
   <nav class="navbar">
     <div class="brand">
-      <svg class="brand-logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-        <rect width="64" height="64" rx="14" fill="#050811"/>
-        <path d="M32 6 L54 20 L54 44 L32 58 L10 44 L10 20 Z" fill="#0284c7" stroke="#00e5ff" stroke-width="3"/>
-        <text x="32" y="40" font-family="Arial Black, sans-serif" font-size="24" font-weight="900" fill="#ffffff" text-anchor="middle">F</text>
-        <circle cx="48" cy="16" r="7" fill="#ff3d00"/>
-      </svg>
-      <div><span class="ice-txt">FROZEN</span><span class="smp-txt">SMP</span></div>
+      <div class="brand-logo-img">
+        <div class="top-logo">FROZEN</div>
+        <div class="bot-logo">SMP</div>
+      </div>
     </div>
     <div class="nav-menu">
       <a href="#ranks">דרגות</a>
@@ -300,7 +358,10 @@
   </nav>
 
   <header class="hero">
-    <h1 class="hero-title">FROZEN<span>SMP</span></h1>
+    <div class="hero-logo-box">
+      <div class="hero-logo-frozen">FROZEN</div>
+      <div class="hero-logo-smp">SMP</div>
+    </div>
     <p class="hero-desc">ברוכים הבאים לאתר הרשמי של frozenSMP! בחרו דרגה, שלמו בקלות דרך PayPal והצטרפו לשרת.</p>
 
     <div class="hero-actions">
